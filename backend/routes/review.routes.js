@@ -1,17 +1,16 @@
 import express from "express";
 import {
-  getReviews,      // Hàm cũ
-  updateReply,     // Hàm của bạn C
+  getReviews,
+  getReviewById,
+  updateReply,
   resolveReview,
 } from "../controllers/review.controller.js";
 
-// IMPORT thêm hàm lấy dữ liệu Highlands từ crm.controller.js (nếu bạn viết ở đó)
-import { getHighlandReviews } from "../controllers/reviewHighland.controller.js";
 const router = express.Router();
 
-router.get("/highland", getHighlandReviews); // Frontend sẽ gọi đến /api/reviews/highland
-
-router.get("/", getReviews); 
-router.patch("/:id/reply", updateReply); 
+router.get("/", getReviews); // Lấy danh sách review kèm filter
+router.get("/:id", getReviewById); // Xem chi tiết 1 review
+router.patch("/:id/reply", updateReply); // Cập nhật nội dung trả lời (Bạn C)
+router.patch("/:id/resolve", resolveReview); // Đánh dấu đã xử lý xong
 
 export default router;
