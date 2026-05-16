@@ -3,17 +3,18 @@ import {
   ResponsiveContainer, PieChart, Pie, Cell, Tooltip,
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
 } from "recharts";
+import { useDarkMode } from "../hooks/useDarkMode";
 
 const COLORS = ["#22c55e", "#94a3b8", "#ef4444"];
 
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white px-4 py-2 rounded-xl shadow-lg border border-slate-100">
-        <p className="text-sm font-semibold text-slate-700">
+      <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700">
+        <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
           {payload[0].name}
         </p>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           {payload[0].value} đánh giá
         </p>
       </div>
@@ -23,6 +24,10 @@ const CustomTooltip = ({ active, payload }) => {
 };
 
 export default function DashboardCharts({ allData = [], stats }) {
+  const isDark = useDarkMode();
+  const tickColor = isDark ? "#94a3b8" : "#64748b";
+  const gridColor = isDark ? "#334155" : "#f1f5f9";
+
   const sentimentData = useMemo(() => [
     { name: "Tích cực", value: stats?.positiveCount || 0 },
     { name: "Trung lập", value: stats?.neutralCount || 0 },
@@ -61,8 +66,8 @@ export default function DashboardCharts({ allData = [], stats }) {
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-6">
 
       {/* PIE CHART */}
-      <div className="relative bg-white/80 backdrop-blur border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition">
-        <h3 className="text-lg font-semibold text-slate-800 mb-6">
+      <div className="relative bg-white/80 dark:bg-slate-800/80 backdrop-blur border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:shadow-lg transition">
+        <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-6">
           Phân bổ cảm xúc
         </h3>
 
@@ -88,8 +93,8 @@ export default function DashboardCharts({ allData = [], stats }) {
 
           {/* CENTER INFO */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <p className="text-sm text-slate-400">Tổng</p>
-            <h2 className="text-2xl font-bold text-slate-800">
+            <p className="text-sm text-slate-400 dark:text-slate-500">Tổng</p>
+            <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
               {total}
             </h2>
           </div>
@@ -98,7 +103,7 @@ export default function DashboardCharts({ allData = [], stats }) {
         {/* LEGEND CUSTOM */}
         <div className="flex justify-center gap-6 mt-4">
           {sentimentData.map((item, i) => (
-            <div key={i} className="flex items-center gap-2 text-sm">
+            <div key={i} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
               <span
                 className="w-3 h-3 rounded-full"
                 style={{ background: COLORS[i] }}
@@ -110,8 +115,8 @@ export default function DashboardCharts({ allData = [], stats }) {
       </div>
 
       {/* BAR CHART */}
-      <div className="bg-white/80 backdrop-blur border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition">
-        <h3 className="text-lg font-semibold text-slate-800 mb-6">
+      <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-sm hover:shadow-lg transition">
+        <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-6">
           Đánh giá theo danh mục
         </h3>
 
@@ -124,7 +129,7 @@ export default function DashboardCharts({ allData = [], stats }) {
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#f1f5f9"
+                stroke={gridColor}
               />
 
               <XAxis
@@ -134,13 +139,13 @@ export default function DashboardCharts({ allData = [], stats }) {
                 angle={-40}
                 textAnchor="end"
                 interval={0}
-                tick={{ fontSize: 12, fill: "#64748b" }}
+                tick={{ fontSize: 12, fill: tickColor }}
               />
 
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#64748b" }}
+                tick={{ fill: tickColor, fontSize: 12 }}
               />
 
               <Tooltip content={<CustomTooltip />} />

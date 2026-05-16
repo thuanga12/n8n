@@ -3,8 +3,13 @@ import { getCompetitors } from "../controllers/competitor.controller.js";
 
 const router = express.Router();
 
-// Định nghĩa endpoint GET tại /api/competitors/
+// ==========================================
+// CÁC ĐƯỜNG DẪN (ROUTES) CHO PHÂN TÍCH ĐỐI THỦ
+// ==========================================
+
+// [GET] /api/competitors/
+// Endpoint dùng để lấy toàn bộ dữ liệu so sánh các thương hiệu
 router.get("/", getCompetitors); 
 
-// BẮT BUỘC: Dòng này phải ở cuối file để app.js nhận diện được
+// Xuất router để khai báo trong file app.js (Server chính)
 export default router;
